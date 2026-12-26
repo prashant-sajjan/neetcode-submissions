@@ -1,0 +1,34 @@
+class Solution {
+    public boolean isInterleave(String s1, String s2, String s3) {
+    int m = s1.length();
+    int n = s2.length();
+
+    if (m + n != s3.length()) {
+        return false;
+    }
+
+    boolean[][] dp = new boolean[m + 1][n + 1];
+    dp[m][n] = true;
+
+    for (int i = m; i >= 0; i--) {
+        for (int j = n; j >= 0; j--) {
+
+            if (i == m && j == n) {
+                continue;
+            }
+
+            boolean pickS1 = i < m
+                    && s1.charAt(i) == s3.charAt(i + j)
+                    && dp[i + 1][j];
+
+            boolean pickS2 = j < n
+                    && s2.charAt(j) == s3.charAt(i + j)
+                    && dp[i][j + 1];
+
+            dp[i][j] = pickS1 || pickS2;
+        }
+    }
+
+    return dp[0][0];
+}
+}
